@@ -1,79 +1,80 @@
-# Implementation
+# Implementação
 
-This folder contains all the files necessary for the implementation logic of the algorithm. These are files that execute the logic for key point detection, smoothing filter, and posture analysis report.
+Esta pasta contém todos os arquivos necessários para a lógica de implementação do algoritmo. São arquivos que executam a lógica para a detecção de pontos-chave, o filtro de suavização e o relatório de análise de postura.
 
-## Source files
+## Arquivos-fonte
 
 - [***angle_utils.py***](https://github.com/molsousa/analise-postura-humana/blob/main/src/angle_utils.py)
 
-    **Function:** Mathematical Utility. 
-    
-    - A simple module containing the calculate_angle_3d function.
+    **Função:** Utilitário matemático.
 
-    - Calculates the angle in degrees between three 3D points in space.
+    - Um módulo simples que contém a função calculate_angle_3d.
 
-    - Advantage: Isolates vector mathematics from the rest of the analysis logic, keeping the code cleaner and more organized.
+    - Calcula o ângulo em graus entre três pontos 3D no espaço.
+
+    - Isola a matemática vetorial do restante da lógica de análise, mantendo o código mais limpo e organizado.
 
 - [***config.py***](https://github.com/molsousa/analise-postura-humana/blob/main/src/config.py)
 
-    **Function:** This file centralizes constants and settings used in different parts of the project. It defines:
+    **Função:** Este arquivo centraliza as constantes e configurações utilizadas em diferentes partes do projeto. Ele define:
 
-    - The colors (in BGR) for each type of feedback (CORRECT, WARNING, CRITICAL).
+    - As cores (em BGR) para cada tipo de feedback (CORRECT, WARNING, CRITICAL).
 
-    - The name of the directory where session reports are saved (e.g., logs).
+    - O nome do diretório onde os relatórios de sessão são salvos (por exemplo, logs).
 
-    - This allows you to easily change the appearance and behavior of the application without having to modify the main code.
+    - Isso permite que você altere facilmente a aparência e o comportamento do aplicativo sem precisar modificar o código principal.
 
 - [***kalman_smoother.py***](https://github.com/molsousa/analise-postura-humana/blob/main/src/kalman_smoother.py)
-    
-    **Function:** Advanced Keypoint Filter.
-    
-    - This is one of the most important components for detection quality. It receives the raw keypoints from PoseDetector and refines them.
 
-    - Smooths out the natural jitter of detections.
+    **Função:** Filtro avançado de pontos-chave.
 
-    - Estimates the position of keypoints that are occluded.
+    - Este é um dos componentes mais importantes para a qualidade da detecção. Ele recebe os pontos-chave brutos do PoseDetector e os refina.
 
-    - Implements a symmetry heuristic so that occluded limbs move realistically along with their visible counterparts.
+    - Suaviza a oscilação natural das detecções.
 
-    - Applies velocity damping to prevent occluded points from “getting lost” and drifting across the screen.
+    - Estima a posição dos pontos-chave que estão ocultos.
+
+    - Implementa uma heurística de simetria para que os membros ocultos se movam de forma realista junto com seus equivalentes visíveis.
+
+    - Aplica amortecimento de velocidade para impedir que pontos ocultos “se percam” e se desloquem pela tela.
 
 - [***pose_detector.py***](https://github.com/molsousa/analise-postura-humana/blob/main/src/pose_detector.py)
 
-    **Function:** MediaPipe Pose encapsulation.
+    **Função:** Encapsulamento do MediaPipe Pose.
 
-    This class acts as a wrapper for the MediaPipe Pose library. Its function is to isolate all pose detection logic in one place.
+    - Essa classe funciona como um wrapper para a biblioteca MediaPipe Pose. Sua função é isolar toda a lógica de detecção de pose em um único local.
 
-    - Receives an image and returns the list of detected 3D keypoints.
+    - Recebe uma imagem e retorna a lista de pontos-chave 3D detectados.
 
-    - Advantage: If in the future we want to replace MediaPipe with another pose estimation model, only this file will need to be modified, keeping the rest of the project intact.
-
+    - Se, no futuro, quisermos substituir o MediaPipe por outro modelo de estimativa de pose, apenas este arquivo precisará ser modificado, mantendo o restante do projeto sem alterações.
+ 
 - [***posture_analysis.py***](https://github.com/molsousa/analise-postura-humana/blob/main/src/posture_analysis.py)
 
-    **Function:** This is the class that contains the main business logic of the project.
+    **Função:** Esta é a classe que contém a lógica de negócios principal do projeto.
 
-    - Loads and interprets the exercise rules from a .json file.
+    - Carrega e interpreta as regras do exercício a partir de um arquivo .json.
 
-    - Implements the state machine (up/down) to count repetitions, focusing only on the most visible side of the body.
+    - Implementa a máquina de estados (para cima/para baixo) para contar repetições, focando apenas no lado mais visível do corpo.
 
-    - Analyzes body angles in real time and compares them with the rules to generate posture feedback (e.g., “Keep your body straight!”).
+    - Analisa os ângulos do corpo em tempo real e os compara com as regras para gerar feedback sobre a postura (por exemplo, “Mantenha o corpo reto!”).
 
-    - Detects the general orientation of the body (horizontal/bending vs. vertical/standing).
+    - Detecta a orientação geral do corpo (horizontal/curvado vs. vertical/em pé).
 
-    - Collects the errors from a repetition and communicates them to the Report at the end of each cycle.
+    - Colete os erros de uma repetição e os comunique ao Relatório ao final de cada ciclo.
+ 
 
 - [***report.py***](https://github.com/molsousa/analise-postura-humana/blob/main/src/report.py)
-    
-    **Function:** Session Summary Generator
-    
-    - This class is responsible for creating the final report that is readable by the user.
 
-    - It receives consolidated data from each repetition (whether it was correct, what errors occurred) from PostureAnalyzer.
+    **Função:** Gerador de resumo da sessão
 
-    - At the end of the session, it aggregates all this information to generate a .txt file with:
+    - Esta classe é responsável por criar o relatório final que pode ser lido pelo usuário.
 
-    - General statistics (total reps, % accuracy).
+    - Ela recebe dados consolidados de cada repetição (se foi correta, quais erros ocorreram) do PostureAnalyzer.
 
-    - A list of the most common posture errors.
+    - Ao final da sessão, ela agrega todas essas informações para gerar um arquivo .txt com:
 
-    - Tips on which parts of the body to focus on to correct these errors.
+    - Estatísticas gerais (total de repetições, % de precisão).
+
+    - Uma lista dos erros posturais mais comuns.
+
+    - Dicas sobre em quais partes do corpo se concentrar para corrigir esses erros.
