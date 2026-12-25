@@ -1,87 +1,94 @@
-# Implementation
+# Implementação
 
-Está pasta contém os arquivos .json que define como cada exercício irá funcionar durante a detecção. Com isso, não é necessário alterar o códigos dos demais arquivos Python quando se trata do ângulo correto dos exercícios e feedback personalizado ao usuário.
+Esta pasta contém os arquivos .json que define como cada exercício irá funcionar durante a detecção. Com isso, não é necessário alterar o códigos dos demais arquivos Python quando se trata do ângulo correto dos exercícios e feedback personalizado ao usuário.
 
-## Files
+## Arquivos
 
-### [***pushup.json***](https://github.com/molsousa/analise-postura-humana/blob/main/exercise_templates/pushup.json): 
+### [***pushup.json***](https://github.com/molsousa/analise-postura-humana/blob/main/exercise_templates/pushup.json):
 
-This file defines the rules for the Push-up exercise. It instructs the PostureAnalyzer—a class contained in [*pose_detector.py*](https://github.com/molsousa/analise-postura-humana/blob/main/src/pose_detector.py)—on what to measure and how to judge performance.
+Este arquivo define as regras para o exercício de flexão. Ele instrui o PostureAnalyzer — uma classe contida em [*pose_detector.py*](https://github.com/molsousa/analise-postura-humana/blob/main/src/pose_detector.py) — sobre o que medir e como avaliar o desempenho.
 
-**Section Details:**
+**Detalhes da seção:**
 
-- "*name*"
+#### “*name*”
+- Função: Simplesmente o nome do exercício que será exibido na tela e nos relatórios.
 
-    Function: Simply the name of the exercise that will be displayed on the screen and in reports.
+#### “*main_angle*”
+- Função: Define qual ângulo é o principal para a contagem de repetições. No caso das flexões, o movimento de dobrar e esticar o cotovelo é o que define uma repetição. O código é inteligente o suficiente para usar “left_elbow_angle” se o lado esquerdo estiver mais visível para a câmera.
 
-- "*main_angle*"
+#### “*angle_definitions*”
+- Função: Um dicionário que define todos os ângulos que queremos monitorar durante este exercício. Cada chave é um nome para o ângulo, e o valor é uma lista de três pontos de referência do MediaPipe. O ponto central é sempre o vértice do ângulo.
 
-    Function: Defines which angle is the main one for counting repetitions. In the case of push-ups, the movement of bending and stretching the elbow is what defines a repetition. The code is smart enough to use “left_elbow_angle” if the left side is more visible to the camera.
+#### “*right_elbow_angle*” e “left_elbow_angle”
+- Medem a flexão do cotovelo.
 
-- "*angle_definitions*"
+#### “*body_line_angle*”
+- Mede o alinhamento do corpo, verificando se o ombro, o quadril e o tornozelo formam uma linha reta. É fundamental para uma postura correta.
 
-    Function: A dictionary that defines all the angles we want to monitor during this exercise. Each key is a name for the angle, and the value is a list of three MediaPipe landmarks. The middle point is always the vertex of the angle.
+#### “*rules*”
+- Função: Contém a lógica principal de como o exercício é avaliado.
 
-- "*right_elbow_angle*" e "left_elbow_angle": Measure elbow flexion.
+#### “*state_change*” 
+- Define os limites para a máquina de estados que conta as repetições.
 
-- "*body_line_angle*": It measures body alignment, checking that the shoulder, hip, and ankle form a straight line. It is crucial for correct posture.
+#### “*down_angle*”
+- Para que o sistema considere que você iniciou a descida (estado = ‘down’), o ângulo do cotovelo deve ser menor que o valor especificado em graus.
 
-- "*rules*"
+#### “*up_angle*”
+- Para que o sistema conte a repetição e considere que você voltou à posição inicial (estado = ‘up’), o ângulo do cotovelo deve ser maior que o valor especificado em graus.
 
-    Function: Contains the main logic of how the exercise is evaluated.
+#### “*feedback*”
+- Uma lista de regras para feedback de postura em tempo real.
+    - A única regra aqui verifica o “*body_line_angle*”.
 
-- "*state_change*": Sets the thresholds for the state machine that counts repetitions.
+#### “*message*”
+- “Mantenha o corpo reto!”: A mensagem que será exibida se sua postura estiver incorreta.
 
-- "*down_angle*": For the system to consider that you have started the descent (state = ‘down’), the elbow angle must be less than the specified value in degrees.
-
-- "*up_angle*": For the system to count the repetition and consider that you have returned to the starting position (state = ‘up’), the elbow angle must be greater than the specified degree value.
-
-- "*feedback*": A list of rules for real-time posture feedback.
-
-    The only rule here checks the “*body_line_angle*”.
-
-- "*message*": “Keep your body straight!”: The message that will be displayed if your posture is incorrect.
-
-- "*zones*": Defines what constitutes correct posture. If the angle falls outside the “green zone” (“min,” “max”), error feedback is triggered. An angle of 180 degrees can represent a perfectly straight body.
+#### “*zones*”
+- Define o que constitui uma postura correta. Se o ângulo estiver fora da “zona verde” (“mín.”, “máx.”), é acionado um aviso de erro. Um ângulo de 180 graus pode representar um corpo perfeitamente reto.
 
 ### [***squat.json***](https://github.com/molsousa/analise-postura-humana/blob/main/exercise_templates/squat.json):
 
-This file defines the rules for the Squat exercise.
+Este arquivo define as regras para o exercício Agachamento.
 
-**Section Details:**
+**Detalhes da seção:**
 
-- "*name*"
+#### “*name*”
+- Função: O nome do exercício a ser exibido.
 
-    Function: The name of the exercise to be displayed.
+#### “*main_angle*”
+- Função: Para agachamentos, o ângulo principal que define a repetição é o ângulo de flexão do joelho.
 
-- "*main_angle*"
+#### “*angle_definitions*”
+- Função: Define os ângulos a serem monitorados.
 
-    Function: For squats, the main angle that defines the repetition is the knee flexion angle.
+#### “*right_knee_flexion*” e “*left_knee_flexion*”
+- Medem a profundidade do agachamento pela flexão dos joelhos.
 
-- "*angle_definitions*"
+#### “*right_ankle_dorsiflexion*” e “*left_ankle_dorsiflexion*”: 
+- Medem a flexão do tornozelo. Um ângulo correto aqui geralmente indica que o usuário está mantendo os calcanhares no chão e possui boa mobilidade.
 
-    Function: Defines the angles to be monitored.
+#### “*rules*”
+- Função: Contém as regras de avaliação.
 
-- "*right_knee_flexion*" e "*left_knee_flexion*": Measure the depth of the squat by the flexion of the knees.
+#### “*state_change*”
+- Define os limites para a contagem.
 
-- "*right_ankle_dorsiflexion*" e "*left_ankle_dorsiflexion*": Measure ankle flexion. A correct angle here usually indicates that the user is keeping their heels on the floor and has good mobility.
+#### “*down_angle*”
+- O ângulo do joelho deve ser menor que o valor em graus especificado (*ângulo_para_baixo* deve ser menor que *ângulo_para_cima*) para iniciar a fase de descida.
 
-- "*rules*"
+#### “*up_angle*”
+- O ângulo do joelho deve ser maior que o valor em graus especificado (quase em pé) para concluir a repetição.
 
-    Function: Contains the evaluation rules.
+#### “*feedback*”
+- Lista de regras de postura.
 
-- "*state_change*": Sets the thresholds for counting.
+    ##### Primeira regra (profundidade):
 
-- "*down_angle*": The knee angle must be less than the specified degree value (*down_angle* must be less than *up_angle*) to start the descent phase.
+    - Verifica o ângulo do joelho (“right_knee_flexion”).
 
-- "*up_angle*": The knee angle must be greater than the specified degree value (almost standing) to complete the repetition.
+#### “*message*”
+- “Insufficient depth. Squat deeper.”: Exibido se o ângulo não estiver na zona correta.
 
-- "*feedback*": List of posture rules.
-
-    First Rule (Depth):
-
-    Checks the knee angle (“right_knee_flexion”).
-
-- “*message*”: “Insufficient depth. Squat deeper.”: Displayed if the angle is not in the correct zone.
-
-- “*zones*”: The “green zone” (“min,” “max”) defines a good squat depth. If, during the descent, the user's knee angle remains above 120 degrees, the error will be triggered.
+#### “*zones*”
+- A “zona verde” (“min”, “max”) define uma boa profundidade de agachamento. Se, durante a descida, o ângulo do joelho do usuário permanecer acima de 120 graus, o erro será acionado.
