@@ -1,44 +1,44 @@
-# Analysis of Human Posture in Calisthenics Exercises
+# Análise de postura humana em exercícios de calistenia
 
-This repository contains a project for analyzing human posture in calisthenics exercises using the Mediapipe Pose library. The goal of this project is to inform users whether they are performing the exercise correctly in order to avoid injury. Initially, the algorithm only detects push-ups and squats.
+Este repositório contém um projeto para analisar postura humana em exercícios de calistenia utilizando a biblioteca MediaPipe Pose. O objetivo do projeto é informar ao usuário se o mesmo está realizando os exercícios de forma correta a fim de evitar lesões. Inicialmente o algoritmo detecta flexões e agachamentos.
 
-The implementation of the project is part of scientific research developed at the Computer Graphics Laboratory of the State University of Western Paraná (UNIOESTE). Before implementation, a related article was published at the Latin American Congress on Free Software and Open Technology (LATINOWARE), which can be accessed via this link: [Analysis and Guidance of Posture in Calisthenics Exercises using Human Pose Estimation](https://doi.org/10.5753/latinoware.2024.245728).
+A implementação do projeto é parte de pesquisa científica desenvolvida no Laboratório de Computação Gráfica (LabCG) na Universidade Estadual do Oeste do Paraná (Unioeste). Antes da implementação, fora publicado um artigo no Congresso Latino-Americano de Software Livre e Tecnologias Abertas (Latinoware), na qual pode ser acessado via o link: [Análise e orientação de postura em exercícios de calistenia utilizando estimação de pose humana](https://doi.org/10.5753/latinoware.2024.245728).
 
-## Implementation
+## Implementação
 
-* The algorithm was implemented entirely in Python, using the Mediapipe Pose library and the Kalman Filter library to assist in point detection and smooth the overall performance of the algorithm. To access the Kalman filter implementation, visit the link: [Filterpy](https://github.com/rlabbe/filterpy)
+* O algoritmo foi implementado todo em Python utilizando a biblioteca MediaPipe Pose e Kalman Filter como biblioteca auxiliar para detecção de pontos e suavizar a performance do algoritmo. Para acessar a implementação do Kalman Filter, segue o repositório: [Filterpy](https://github.com/rlabbe/filterpy).
 
-* The [*posture_analysis*](https://github.com/molsousa/analise-postura-humana/blob/main/src/posture_analysis.py) file performs a general analysis of the exercises. All guidance given to the user is centralized in this file. For the exercise thresholds, templates were created in the "[*exercise_templates*] (https://github.com/molsousa/analise-postura-humana/tree/main/exercise_templates)", which details the angles to be followed by the user.
+* [*posture_analysis*](https://github.com/molsousa/analise-postura-humana/blob/main/src/posture_analysis.py) é um arquivo que faz a análise geral dos exercícios. Todas as orientações fornecidas ao usuário estão reunidas neste arquivo. Para os limiares dos exercícios, foram criados modelos na pasta [*exercise_templates*](https://github.com/molsousa/analise-postura-humana/tree/main/exercise_templates), que detalha os ângulos que o usuário deve seguir.
 
-* The other files are auxiliary to the main one ([*posture_analysis*](https://github.com/molsousa/analise-postura-humana/blob/main/src/posture_analysis.py)). You can understand the main function of each file by accessing the README in each folder.
+* Os demais arquivos são auxiliares do arquivos principal descrito acima. Você pode entender a função principal de cada arquivo acessando o arquivo README em cada pasta.
 
-* The algorithm assists the user by informing them whether their position is correct or not. It counts the repetitions and, at the end, generates a report showing the correct push-ups, the push-ups with incorrect posture, and the joint(s) that resulted in the incorrect posture.
+* O algoritmo auxilia o usuário informando se sua postura está regular ou não. Ele conta as repetições e, ao final, gera um relatório que mostra as flexões corretas, as flexões com postura incorreta e a(s) articulação(oẽs) que causaram a postura incorreta.
 
-## Source files in the root folder
+## Arquivos-fonte na pasta raiz
 
 - [***main.py***](https://github.com/molsousa/analise-postura-humana/blob/main/main.py)
 
-    **Function:** This is the script you run to start the application. Its main responsibilities are:
+    **Função:** Este é o script que você executa para iniciar o aplicativo. Suas principais responsabilidades são:
 
-    - Interpreting command line arguments (which exercise and which video/camera to use).
+    - Interpretar os argumentos da linha de comando (qual exercício e qual vídeo/câmera usar).
 
-    - Initializing all main objects: PoseDetector, PostureAnalyzer, KalmanSmoother, and Relatorio.
+    - Inicializar todos os objetos principais: PoseDetector, PostureAnalyzer, KalmanSmoother e Relatorio.
 
-    - Opening the video source and running the main loop that processes frame by frame.
+    - Abrir a fonte de vídeo e executar o loop principal que processa quadro a quadro.
 
-    - Coordinate the data flow in each frame: detect -> smooth -> analyze.
+    - Coordenar o fluxo de dados em cada quadro: detectar -> suavizar -> analisar.
 
-    - Manage the entire visualization part, drawing the skeleton and feedback texts on the screen using OpenCV.
+    - Gerenciar toda a parte de visualização, desenhando o esqueleto e os textos de feedback na tela usando o OpenCV.
 
-    - Call the method to save the report at the end of the session.
-
-- [***server.py***](https://github.com/molsousa/analise-postura-humana/blob/main/server.py)
+    - Chamar o método para salvar o relatório ao final da sessão.
  
-## Examples of Use of the Main Modules
+- [***server.py***](https://github.com/molsousa/analise-postura-humana/blob/main/server.py)
 
-Pratical examples of how to use the main modules of the project for human posture detection and analysis.
+## Exemplos de uso dos principais módulos
 
-### 1. Pose Detection with MediaPipe
+Exemplos práticos de como usar os principais módulos do projeto para detecção e análise da postura humana.
+
+### 1. Detecção de pose com o MediaPipe
 
 ```python
 from src.pose_detector import MediaPipePoseDetector
@@ -58,7 +58,7 @@ detector.draw_landmarks(image, pose_landmarks)
 cv2.imwrite('landmarks_image.jpg', image)
 ```
 
-### 2. Calculation of Body Angles
+### 2. Cálculo dos ângulos do corpo
 
 ```python
 from src.angle_utils import calculate_angle_3d
@@ -76,7 +76,7 @@ angle = calculate_angle_3d(keypoints, 0, 1, 2)
 print(f"Angle between points: {angle:.2f} degrees")
 ```
 
-### 3. Smoothing Key Points with Kalman FIlter
+### 3. Suavização de pontos com Kalman Filter
 
 ```python
 from src.kalman_smoother import KalmanPointFilter
@@ -92,7 +92,7 @@ smooth_point = filter.predict()
 print("Smoothed point:", smooth_point)
 ```
 
-### 4. Posture Analysis and Rep Counting
+### 4. Análise de postura e contagem de repetições
 
 ```python
 from src.posture_analysis import PostureAnalyzer
@@ -110,7 +110,7 @@ keypoints, _ = detector.detect_pose(image)
 # The main method is to process keypoints frame by frame and update repetition and feedback states.
 ```
 
-### 5. Session Report Generation
+### 5. Geração do relatório da sessão
 
 ```python
 from src.report import Log
@@ -131,10 +131,10 @@ log.save_rep(rep_num, rep_ok, rep_errors)
 log.save()
 ```
 
-### 6. Using Exercise Templates
+### 6. Como usar modelos de exercícios
 
-The `.json` files in `exercise_templates/` define rules and angles for each exercise.
-Example of how to create a new template:
+Os arquivos `.json` na pasta `exercise_templates/` definem regras e ângulos para cada exercício.
+Exemplo de como criar um novo modelo:
 
 ```json
 {
@@ -144,38 +144,42 @@ Example of how to create a new template:
     "any_angle": ["POINT1", "POINT2", "POINT3"]
   },
   "rules": {
-    // ... specific rules
+    // ... regras específicas
   }
 }
 ```
 
-Start `PostureAnalyzer` with the path to the new template so that it uses the custom rules.
+---
+
+Inicie o `PostureAnalyzer` com o caminho para o novo modelo, para que ele utilize as regras personalizadas.
 
 ---
 
-### Recommendations
+### Recomendações
 
-- Always consult the README files inside the folders to understand the logic of each module.
-- To adapt new exercises, create a new `.json` file with the desired rules and angles.
-- The functions of each module have explanatory docstrings; consult them for details on parameters and returns.
+- Sempre consulte os arquivos README dentro das pastas para entender a lógica de cada módulo.
+- Para adaptar novos exercícios, crie um novo arquivo `.json` com as regras e os ângulos desejados.
+- As funções de cada módulo possuem docstrings explicativas; consulte-as para obter detalhes sobre parâmetros e valores de retorno.
 
 
-## How to use
+## Como usar
 
-* You must install Python version 3.11 and ensure that it is accessible in the environment variables. If you are unsure of your Python version, run:
+* Você deve instalar a versão 3.11 do Python e garantir que ela esteja acessível nas variáveis de ambiente. Se não tiver certeza da sua versão do Python, execute:
 
         python --version
 
-* You must install the libraries listed in `requeriments.txt`
+* Você deve instalar as bibliotecas listadas no `requeriments.txt`
 
-        pip install -r requeriments.txt
+        pip install -r requirements.txt
 
-* It is recommended to save the videos in the “[**videos/**](https://github.com/molsousa/analise-postura-humana/tree/main/videos)” folder to avoid using a longer path during execution.
 
-* To use the algorithm, enter the following command in the terminal:
+* Recomenda-se salvar os vídeos na pasta “[**videos/**](https://github.com/molsousa/analise-postura-humana/tree/main/videos)” para evitar o uso de um caminho mais longo durante a execução.
 
-        python main.py --exercise exercise_templates/<exercise> --video videos/<video>
- 
-* If you want to use a webcam instead of a pre-recorded video, simply delete the text after *--video*, for example:
+* Para usar o algoritmo, digite o seguinte comando no terminal:
 
-        python main.py --exercise exercise_templates/<exercise>
+        python main.py --exercise exercise_templates/<exercício> --video videos/<video>
+
+* Se você quiser usar uma webcam em vez de um vídeo pré-gravado, basta excluir o texto após *--video*, por exemplo:
+
+        python main.py --exercise exercise_templates/<exercício>
+  
